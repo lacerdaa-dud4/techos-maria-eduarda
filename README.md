@@ -6,4 +6,4 @@ O sistema TechOS utiliza uma arquitetura cliente-servidor em 3 camadas:
 - **Backend (API):** Node.js ou PHP gerindo as regras de negócio.
 - **Banco de Dados:** Servidor MySQL conectado via TCP na porta 3306.
 
-![Arquitetura TechOS](./documentos/arquitetura-techos.png)
+![Arquitetura TechOS](./documentos/arquitetura-techos.png.png)
