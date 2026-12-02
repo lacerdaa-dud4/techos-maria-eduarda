@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechOS - Gestão de Ordens de Serviço</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>TechOS - Assistência Técnica</h1>
+        <p>Sistema de Gestão de Clientes e Ordens de Serviço</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Nova Ordem de Serviço</h2>
+            <form id="form-os">
+                <label for="cliente">Nome do Cliente:</label>
+                <input type="text" id="cliente" placeholder="Ex: Ana Silva" required>
+
+                <label for="equipamento">Equipamento:</label>
+                <input type="text" id="equipamento" placeholder="Ex: Notebook Dell" required>
+
+                <label for="defeito">Defeito Relatado:</label>
+                <textarea id="defeito" placeholder="Descreva o problema..." required></textarea>
+
+                <label for="valor">Valor Estimado (R$):</label>
+                <input type="number" id="valor" step="0.01" placeholder="0.00" required>
+
+                <button type="submit">Abrir Ordem de Serviço</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Ordens de Serviço Registadas</h2>
+            <ul id="lista-os">
+                <li><strong>OS #101</strong> - Notebook Dell Inspiron | Status: <em>Em Andamento</em> | R$ 350.00</li>
+            </ul>
+        </section>
+    </main>
+</body>
+</html>
