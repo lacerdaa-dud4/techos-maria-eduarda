@@ -3,6 +3,12 @@ const listaOS = document.getElementById('lista-os');
 const inputPesquisa = document.getElementById('input-pesquisa');
 const filtroStatus = document.getElementById('filtro-status');
 
+// Elementos do Dashboard
+const statTotal = document.getElementById('stat-total');
+const statAbertas = document.getElementById('stat-abertas');
+const statAndamento = document.getElementById('stat-andamento');
+const statConcluidas = document.getElementById('stat-concluidas');
+
 let ordensServico = JSON.parse(localStorage.getItem('techos_ordens')) || [
     {
         id: 101,
@@ -18,13 +24,25 @@ function salvarDados() {
     localStorage.setItem('techos_ordens', JSON.stringify(ordensServico));
 }
 
+function atualizarDashboard() {
+    const total = ordensServico.length;
+    const abertas = ordensServico.filter(o => o.status === 'Aberta').length;
+    const andamento = ordensServico.filter(o => o.status === 'Em Andamento').length;
+    const concluidas = ordensServico.filter(o => o.status === 'Concluída').length;
+
+    statTotal.textContent = total;
+    statAbertas.textContent = abertas;
+    statAndamento.textContent = andamento;
+    statConcluidas.textContent = concluidas;
+}
+
 function renderizarLista() {
     listaOS.innerHTML = '';
+    atualizarDashboard();
 
     const termoPesquisa = inputPesquisa.value.toLowerCase();
     const statusSelecionado = filtroStatus.value;
 
-    // Filtrar ordens com base na pesquisa e no status selecionado
     const ordensFiltradas = ordensServico.filter(os => {
         const matchTexto = os.cliente.toLowerCase().includes(termoPesquisa) || 
                            os.equipamento.toLowerCase().includes(termoPesquisa);
@@ -94,9 +112,7 @@ formOS.addEventListener('submit', function(event) {
     formOS.reset();
 });
 
-// Eventos para escutar alterações na pesquisa e filtros
 inputPesquisa.addEventListener('input', renderizarLista);
 filtroStatus.addEventListener('change', renderizarLista);
 
-// Inicializar a lista ao abrir a página
 renderizarLista();
