@@ -62,11 +62,9 @@ function renderizarLista() {
             novoItem.classList.add('os-concluida');
         }
 
-        const botoesHTML = os.status !== 'Concluída'
-            ? `<div class="acoes-os">
-                   <button type="button" class="btn-status" onclick="alterarStatus(${os.id}, 'Em Andamento')">Iniciar</button>
-                   <button type="button" class="btn-concluir" onclick="alterarStatus(${os.id}, 'Concluída')">Concluir</button>
-               </div>`
+        const botoesStatusHTML = os.status !== 'Concluída'
+            ? `<button type="button" class="btn-status" onclick="alterarStatus(${os.id}, 'Em Andamento')">Iniciar</button>
+               <button type="button" class="btn-concluir" onclick="alterarStatus(${os.id}, 'Concluída')">Concluir</button>`
             : '';
 
         novoItem.innerHTML = `
@@ -74,7 +72,10 @@ function renderizarLista() {
                 <strong>OS #${os.id}</strong> - ${os.equipamento} (Cliente: ${os.cliente})<br>
                 <small>Defeito: ${os.defeito} | Status: <em class="status-texto">${os.status}</em> | R$ ${os.valor}</small>
             </div>
-            ${botoesHTML}
+            <div class="acoes-os">
+                ${botoesStatusHTML}
+                <button type="button" class="btn-excluir" onclick="excluirOS(${os.id})" style="background-color: #ef4444; color: white; border: none; padding: 0.4rem 0.7rem; border-radius: 5px; cursor: pointer; font-size: 0.85rem;">Excluir</button>
+            </div>
         `;
 
         listaOS.appendChild(novoItem);
@@ -85,6 +86,14 @@ function alterarStatus(id, novoStatus) {
     const os = ordensServico.find(item => item.id === id);
     if (os) {
         os.status = novoStatus;
+        salvarDados();
+        renderizarLista();
+    }
+}
+
+function excluirOS(id) {
+    if (confirm(`Tens a certeza que pretendes eliminar a OS #${id}?`)) {
+        ordensServico = ordensServico.filter(item => item.id !== id);
         salvarDados();
         renderizarLista();
     }
