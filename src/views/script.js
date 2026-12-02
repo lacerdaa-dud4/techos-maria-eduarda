@@ -1,7 +1,8 @@
 const formOS = document.getElementById('form-os');
 const listaOS = document.getElementById('lista-os');
+const inputPesquisa = document.getElementById('input-pesquisa');
+const filtroStatus = document.getElementById('filtro-status');
 
-// Carregar dados guardados no localStorage ou iniciar com uma OS de exemplo
 let ordensServico = JSON.parse(localStorage.getItem('techos_ordens')) || [
     {
         id: 101,
@@ -13,16 +14,31 @@ let ordensServico = JSON.parse(localStorage.getItem('techos_ordens')) || [
     }
 ];
 
-// Guardar o array atualizado no localStorage
 function salvarDados() {
     localStorage.setItem('techos_ordens', JSON.stringify(ordensServico));
 }
 
-// Desenhar todas as OS no ecrã
 function renderizarLista() {
     listaOS.innerHTML = '';
 
-    ordensServico.forEach(os => {
+    const termoPesquisa = inputPesquisa.value.toLowerCase();
+    const statusSelecionado = filtroStatus.value;
+
+    // Filtrar ordens com base na pesquisa e no status selecionado
+    const ordensFiltradas = ordensServico.filter(os => {
+        const matchTexto = os.cliente.toLowerCase().includes(termoPesquisa) || 
+                           os.equipamento.toLowerCase().includes(termoPesquisa);
+        const matchStatus = statusSelecionado === 'Todas' || os.status === statusSelecionado;
+
+        return matchTexto && matchStatus;
+    });
+
+    if (ordensFiltradas.length === 0) {
+        listaOS.innerHTML = '<p style="text-align: center; color: #64748b; padding: 1rem;">Nenhuma ordem de serviço encontrada.</p>';
+        return;
+    }
+
+    ordensFiltradas.forEach(os => {
         const novoItem = document.createElement('li');
         if (os.status === 'Concluída') {
             novoItem.classList.add('os-concluida');
@@ -47,7 +63,6 @@ function renderizarLista() {
     });
 }
 
-// Atualizar o estado de uma OS pelo ID e guardar
 function alterarStatus(id, novoStatus) {
     const os = ordensServico.find(item => item.id === id);
     if (os) {
@@ -57,7 +72,6 @@ function alterarStatus(id, novoStatus) {
     }
 }
 
-// Adicionar nova OS através do formulário
 formOS.addEventListener('submit', function(event) {
     event.preventDefault();
 
@@ -79,6 +93,10 @@ formOS.addEventListener('submit', function(event) {
     renderizarLista();
     formOS.reset();
 });
+
+// Eventos para escutar alterações na pesquisa e filtros
+inputPesquisa.addEventListener('input', renderizarLista);
+filtroStatus.addEventListener('change', renderizarLista);
 
 // Inicializar a lista ao abrir a página
 renderizarLista();
