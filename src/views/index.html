@@ -34,6 +34,18 @@
 
         <section class="card">
             <h2>Ordens de Serviço Registadas</h2>
+
+            <!-- Filtros e Pesquisa -->
+            <div class="filtros-container" style="margin-bottom: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <input type="text" id="input-pesquisa" placeholder="Pesquisar por cliente ou equipamento..." style="flex: 1; min-width: 200px;">
+                <select id="filtro-status" style="padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 5px;">
+                    <option value="Todas">Todos os Status</option>
+                    <option value="Aberta">Aberta</option>
+                    <option value="Em Andamento">Em Andamento</option>
+                    <option value="Concluída">Concluída</option>
+                </select>
+            </div>
+
             <ul id="lista-os"></ul>
         </section>
     </main>
