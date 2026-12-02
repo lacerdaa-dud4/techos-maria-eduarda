@@ -13,6 +13,26 @@
     </header>
 
     <main>
+        <!-- Dashboard de Métricas -->
+        <section class="dashboard" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1rem;">
+            <div class="card metric-card" style="text-align: center; padding: 1rem;">
+                <h3 style="font-size: 0.9rem; color: #64748b;">Total</h3>
+                <p id="stat-total" style="font-size: 1.5rem; font-weight: bold; color: #1e293b;">0</p>
+            </div>
+            <div class="card metric-card" style="text-align: center; padding: 1rem;">
+                <h3 style="font-size: 0.9rem; color: #d97706;">Abertas</h3>
+                <p id="stat-abertas" style="font-size: 1.5rem; font-weight: bold; color: #d97706;">0</p>
+            </div>
+            <div class="card metric-card" style="text-align: center; padding: 1rem;">
+                <h3 style="font-size: 0.9rem; color: #2563eb;">Em Andamento</h3>
+                <p id="stat-andamento" style="font-size: 1.5rem; font-weight: bold; color: #2563eb;">0</p>
+            </div>
+            <div class="card metric-card" style="text-align: center; padding: 1rem;">
+                <h3 style="font-size: 0.9rem; color: #059669;">Concluídas</h3>
+                <p id="stat-concluidas" style="font-size: 1.5rem; font-weight: bold; color: #059669;">0</p>
+            </div>
+        </section>
+
         <section class="card">
             <h2>Nova Ordem de Serviço</h2>
             <form id="form-os">
@@ -35,7 +55,6 @@
         <section class="card">
             <h2>Ordens de Serviço Registadas</h2>
 
-            <!-- Filtros e Pesquisa -->
             <div class="filtros-container" style="margin-bottom: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
                 <input type="text" id="input-pesquisa" placeholder="Pesquisar por cliente ou equipamento..." style="flex: 1; min-width: 200px;">
                 <select id="filtro-status" style="padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 5px;">
