@@ -1,40 +1,84 @@
 const formOS = document.getElementById('form-os');
 const listaOS = document.getElementById('lista-os');
-let contadorOS = 102;
 
-// Função para avançar o status de qualquer item da lista
-function alterarStatus(botao, novoStatus) {
-    const itemLi = botao.closest('li');
-    const spanStatus = itemLi.querySelector('.status-texto');
-    spanStatus.textContent = novoStatus;
+// Carregar dados guardados no localStorage ou iniciar com uma OS de exemplo
+let ordensServico = JSON.parse(localStorage.getItem('techos_ordens')) || [
+    {
+        id: 101,
+        cliente: 'Ana Silva',
+        equipamento: 'Notebook Dell Inspiron',
+        defeito: 'Não liga / Tela preta',
+        valor: '350.00',
+        status: 'Em Andamento'
+    }
+];
 
-    if (novoStatus === 'Concluída') {
-        itemLi.classList.add('os-concluida');
-        botao.parentElement.remove(); // Remove os botões após concluir
+// Guardar o array atualizado no localStorage
+function salvarDados() {
+    localStorage.setItem('techos_ordens', JSON.stringify(ordensServico));
+}
+
+// Desenhar todas as OS no ecrã
+function renderizarLista() {
+    listaOS.innerHTML = '';
+
+    ordensServico.forEach(os => {
+        const novoItem = document.createElement('li');
+        if (os.status === 'Concluída') {
+            novoItem.classList.add('os-concluida');
+        }
+
+        const botoesHTML = os.status !== 'Concluída'
+            ? `<div class="acoes-os">
+                   <button type="button" class="btn-status" onclick="alterarStatus(${os.id}, 'Em Andamento')">Iniciar</button>
+                   <button type="button" class="btn-concluir" onclick="alterarStatus(${os.id}, 'Concluída')">Concluir</button>
+               </div>`
+            : '';
+
+        novoItem.innerHTML = `
+            <div>
+                <strong>OS #${os.id}</strong> - ${os.equipamento} (Cliente: ${os.cliente})<br>
+                <small>Defeito: ${os.defeito} | Status: <em class="status-texto">${os.status}</em> | R$ ${os.valor}</small>
+            </div>
+            ${botoesHTML}
+        `;
+
+        listaOS.appendChild(novoItem);
+    });
+}
+
+// Atualizar o estado de uma OS pelo ID e guardar
+function alterarStatus(id, novoStatus) {
+    const os = ordensServico.find(item => item.id === id);
+    if (os) {
+        os.status = novoStatus;
+        salvarDados();
+        renderizarLista();
     }
 }
 
+// Adicionar nova OS através do formulário
 formOS.addEventListener('submit', function(event) {
     event.preventDefault();
 
-    const cliente = document.getElementById('cliente').value;
-    const equipamento = document.getElementById('equipamento').value;
-    const defeito = document.getElementById('defeito').value;
-    const valor = parseFloat(document.getElementById('valor').value).toFixed(2);
+    const proximoId = ordensServico.length > 0
+        ? Math.max(...ordensServico.map(o => o.id)) + 1
+        : 101;
 
-    const novoItem = document.createElement('li');
-    novoItem.innerHTML = `
-        <div>
-            <strong>OS #${contadorOS}</strong> - ${equipamento} (Cliente: ${cliente})<br>
-            <small>Defeito: ${defeito} | Status: <em class="status-texto">Aberta</em> | R$ ${valor}</small>
-        </div>
-        <div class="acoes-os">
-            <button type="button" class="btn-status" onclick="alterarStatus(this, 'Em Andamento')">Iniciar</button>
-            <button type="button" class="btn-concluir" onclick="alterarStatus(this, 'Concluída')">Concluir</button>
-        </div>
-    `;
+    const novaOS = {
+        id: proximoId,
+        cliente: document.getElementById('cliente').value,
+        equipamento: document.getElementById('equipamento').value,
+        defeito: document.getElementById('defeito').value,
+        valor: parseFloat(document.getElementById('valor').value).toFixed(2),
+        status: 'Aberta'
+    };
 
-    listaOS.appendChild(novoItem);
-    contadorOS++;
+    ordensServico.push(novaOS);
+    salvarDados();
+    renderizarLista();
     formOS.reset();
 });
+
+// Inicializar a lista ao abrir a página
+renderizarLista();
