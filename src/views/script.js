@@ -1,3 +1,4 @@
+import { criarOrdemServico, listarOrdensServico } from './services/api.js';
 const formOS = document.getElementById('form-os');
 const listaOS = document.getElementById('lista-os');
 const inputPesquisa = document.getElementById('input-pesquisa');

@@ -1,0 +1,36 @@
+{
+  "info": {
+    "name": "TechOS API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/json.json"
+  },
+  "item": [
+    {
+      "name": "Listar Ordens de Serviço",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/os"
+      }
+    },
+    {
+      "name": "Criar Ordem de Serviço",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer SEU_TOKEN_JWT"
+          }
+        ],
+        "url": "http://localhost:3000/api/os",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cliente\": \"Nome do Cliente\",\n  \"equipamento\": \"Modelo\",\n  \"defeito\": \"Descrição\",\n  \"valor\": 150.00\n}"
+        }
+      }
+    }
+  ]
+}
