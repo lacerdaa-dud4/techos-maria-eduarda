@@ -1,4 +1,3 @@
-import { criarOrdemServico, listarOrdensServico } from './services/api.js';
 const formOS = document.getElementById('form-os');
 const listaOS = document.getElementById('lista-os');
 const inputPesquisa = document.getElementById('input-pesquisa');
@@ -55,7 +54,7 @@ function renderizarLista() {
     });
 
     if (ordensFiltradas.length === 0) {
-        listaOS.innerHTML = '<p style="text-align: center; color: #64748b; padding: 1rem;">Nenhuma ordem de serviço encontrada.</p>';
+        listaOS.innerHTML = '<p style="text-align: center; color: #334155; padding: 1rem;">Nenhuma ordem de serviço encontrada.</p>';
         return;
     }
 
