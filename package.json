@@ -1,0 +1,30 @@
+{
+  "name": "techos-maria-eduarda",
+  "version": "1.0.0",
+  "description": "O sistema TechOS utiliza uma arquitetura cliente-servidor em 3 camadas:\r - **Frontend:** HTML5, CSS3 e JavaScript no navegador.\r - **Backend (API):** Node.js ou PHP gerindo as regras de negócio.\r - **Banco de Dados:** Servidor MySQL conectado via TCP na porta 3306.",
+  "main": "app.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lacerdaa-dud4/techos-maria-eduarda.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/lacerdaa-dud4/techos-maria-eduarda/issues"
+  },
+  "homepage": "https://github.com/lacerdaa-dud4/techos-maria-eduarda#readme",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3"
+  }
+}
